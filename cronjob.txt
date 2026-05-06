@@ -1,0 +1,13 @@
+# cron entry for DynamicRisk fullprocess automation
+#
+# Run the full ingestion → drift-check → re-deploy pipeline once every 10
+# minutes. Adjust the cadence to taste; for a real system you'd run this
+# at the same frequency as your data refresh.
+#
+# Install with:    crontab cronjob.txt
+# Inspect with:    crontab -l
+# Remove with:     crontab -r
+#
+# The %H:%M timestamp is appended to a log file so you can audit which
+# runs touched the model and which were no-ops.
+*/10 * * * * cd /path/to/DynamicRisk && /usr/bin/env python3 fullprocess.py >> /var/log/dynamic_risk_fullprocess.log 2>&1
